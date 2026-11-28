@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=12">
+<link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body class="t-night">
 
@@ -99,6 +99,11 @@
     </symbol>
     <symbol id="i-lock" viewBox="0 0 20 24"><rect x="2" y="10" width="16" height="12" rx="3" fill="currentColor"/><path d="M5 10 V7 a5 5 0 0 1 10 0 V10" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 22"><path d="M12 21 C3 14 1 9 1 6.5 A5.5 5.5 0 0 1 12 5 A5.5 5.5 0 0 1 23 6.5 C23 9 21 14 12 21z" fill="currentColor"/></symbol>
+    <symbol id="i-santahat" viewBox="0 0 90 80">
+      <path d="M10 56 C8 28 34 8 60 13 C83 17 90 40 79 53 L72 61 C59 50 39 48 21 59 Z" fill="#c0453b" stroke="#5a3820" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="79" cy="54" r="11" fill="#fbf3e4" stroke="#5a3820" stroke-width="3"/>
+      <path d="M5 58 C20 47 48 45 70 58 C67 65 58 69 47 69 C32 69 16 66 6 64 Z" fill="#fbf3e4" stroke="#5a3820" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -116,6 +121,7 @@
   <div class="pond"><span class="rip r1"></span><span class="rip r2"></span><span class="rip r3"></span><i class="pad p1"></i><i class="pad p2"></i><i class="pad p3"></i></div>
   <div class="grass"></div>
   <div class="fireflies" id="fireflies"></div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
 </div>
 
 <!-- ============ Gate: adopción ============ -->
@@ -208,6 +214,7 @@
       <button class="pet-btn" id="petBtn" type="button" aria-label="Tocar al capibara">
         <img class="sticker pet-img" id="petImg" src="assets/capi-top.png" alt="Capibara con corona y globo">
       </button>
+      <svg class="santahat" id="santaHat" hidden aria-hidden="true"><use href="#i-santahat"/></svg>
       <div class="zzz" id="zzz" hidden><span>z</span><span>Z</span><span>z</span></div>
     </div>
 
@@ -238,13 +245,13 @@
   </section>
 </div>
 
-<script src="js/content.js?v=12"></script>
-<script src="js/skydata.js?v=12" defer></script>
-<script src="js/sky.js?v=12" defer></script>
-<script src="js/booth.js?v=12" defer></script>
-<script src="js/map.js?v=12" defer></script>
-<script src="js/cake.js?v=12" defer></script>
-<script src="js/play.js?v=12" defer></script>
-<script src="js/app.js?v=12" defer></script>
+<script src="js/content.js?v=13"></script>
+<script src="js/skydata.js?v=13" defer></script>
+<script src="js/sky.js?v=13" defer></script>
+<script src="js/booth.js?v=13" defer></script>
+<script src="js/map.js?v=13" defer></script>
+<script src="js/cake.js?v=13" defer></script>
+<script src="js/play.js?v=13" defer></script>
+<script src="js/app.js?v=13" defer></script>
 </body>
 </html>

@@ -62,6 +62,13 @@ body.t-dusk .orb{background:radial-gradient(circle,#fff0d0,#ff9d6a 70%);box-shad
 body.t-night .fireflies i,body.t-dusk .fireflies i{opacity:.9;pointer-events:auto}
 @keyframes fly{0%,100%{transform:translate(0,0)}25%{transform:translate(28px,-20px)}50%{transform:translate(-18px,-38px)}75%{transform:translate(-30px,-8px)}}
 
+/* ---- nieve de diciembre (1 dic - 6 ene) ---- */
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1s}
+body.winter .snow{opacity:1}
+.snow i{position:absolute;top:-8%;color:#fff;font-size:1rem;opacity:.85;animation:snowfall linear infinite;text-shadow:0 0 4px rgba(255,255,255,.6)}
+.snow i.choc{font-size:1.15rem;text-shadow:none;opacity:.95}
+@keyframes snowfall{0%{transform:translateY(0) translateX(0) rotate(0)}50%{transform:translateY(55vh) translateX(18px) rotate(180deg)}100%{transform:translateY(112vh) translateX(-10px) rotate(360deg)}}
+
 /* ---- pegatinas ---- */
 .sticker{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 6px 8px rgba(0,0,0,.28))}
 .oi{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 5px 6px rgba(0,0,0,.28))}
@@ -151,6 +158,7 @@ input[type=text]:focus{outline:none;border-color:var(--olive);box-shadow:0 0 0 4
 .bubble{position:relative;max-width:min(300px,92vw);margin-bottom:12px;padding:10px 14px;border-radius:18px;background:var(--cream);color:var(--ink);font-size:.94rem;line-height:1.35;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.28);opacity:0;transform:translateY(8px) scale(.96);transition:all .35s;pointer-events:none}
 .bubble.show{opacity:1;transform:none;pointer-events:auto}
 .bubble::after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;margin-left:-7px;background:var(--cream);transform:rotate(45deg);border-radius:0 0 4px 0}
+.santahat{position:absolute;left:52%;top:-3%;width:30%;height:auto;transform:translateX(-50%) rotate(-10deg);filter:drop-shadow(0 3px 5px rgba(0,0,0,.3));pointer-events:none}
 .zzz{position:absolute;right:6%;top:6%;pointer-events:none}
 .zzz span{position:absolute;font-family:var(--font-d);font-weight:700;color:#fff;opacity:0;animation:zz 3.6s infinite;font-size:1.4rem}
 .zzz span:nth-child(2){animation-delay:1.2s;font-size:1.8rem}.zzz span:nth-child(3){animation-delay:2.4s;font-size:1.1rem}
@@ -221,6 +229,14 @@ input[type=text]:focus{outline:none;border-color:var(--olive);box-shadow:0 0 0 4
 .letter h4{margin:0 0 .8em;font-family:var(--font-d);font-size:1.3rem;color:var(--brown-d)}
 .letter p{margin:0 0 1em;font-family:var(--font-d);font-size:1.02rem;line-height:1.65;font-weight:400}
 .back{margin-bottom:12px}
+
+/* carta de navidad */
+.letter.xmas{border:3px solid #3f6b4a;box-shadow:0 8px 22px rgba(0,0,0,.18),inset 0 0 0 5px #fbf3e4,inset 0 0 0 8px #c0453b}
+.letter.xmas h4{color:#c0453b}
+.song-embed{display:flex;align-items:center;gap:10px;background:#2a3d2f;border-radius:14px;padding:10px 12px;margin:0 0 16px;color:#f6e9d0}
+.song-embed iframe{width:110px;height:62px;border-radius:8px;border:0;flex:none}
+.song-embed div{font-size:.86rem;line-height:1.35}
+.song-embed b{display:block;font-family:var(--font-d);font-size:.98rem;color:#fff}
 
 /* vales */
 .voucher{position:relative;display:flex;gap:12px;align-items:center;background:#f6c56b;border-radius:16px;padding:14px 16px;margin-bottom:12px;color:var(--brown-d);

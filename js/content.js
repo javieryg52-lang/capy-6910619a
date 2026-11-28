@@ -75,6 +75,12 @@ window.CAPY = {
     follow: "Te quiero mucho 😊"
   },
 
+  // Saludo de inicio de diciembre: sale la primera vez que entra en diciembre (no solo el día 1)
+  december: {
+    main: "Llega diciembre, un mes con mucho significado y unión.",
+    follow: "Ojalá nos encuentre más unidos que nunca, aunque sea a través de un capibara y una pantalla. ❄️"
+  },
+
   // Retos de la cabina de fotos (uno por foto)
   boothPrompts: [
     "Tu cara de «ya llegó la comida»",
@@ -221,10 +227,13 @@ Los días se van sumando sin pedir permiso. Pasan cosas buenas, pasan cosas que 
 Que tengas un bonito día, y una bonita semana. Eso es todo lo que quería decirte hoy.
 
 — J` },
-    { id: "dic", title: "Navidad de lejos", tag: "20 de diciembre", unlock: "2026-12-20", body:
-`Las fiestas cuestan más cuando hay distancia, pero también saben distinto: uno se acuerda de lo que de verdad importa.
+    { id: "dic", title: "Una Navidad bonita", tag: "1 de diciembre", unlock: "2026-12-01", xmas: true,
+      song: { youtubeId: "5vyMuxxLsD0", title: "Jingle Bell Rock", artist: "Daryl Hall & John Oates" }, body:
+`Diciembre tiene algo que lo hace diferente a los otros once meses: las luces, las canciones repetidas que igual nos sacan una sonrisa, el olor a comida especial, las ganas de abrazar más fuerte.
 
-Este año el regalo es este capibara. El año que viene, espero que sea algo que se pueda abrazar.
+Este año quiero que tu Navidad esté llena de eso: de lo bonito, de lo simple, de lo que te hace feliz sin razón aparente. Un capibara con gorrito incluido, por supuesto.
+
+Feliz Navidad, tonta. Que este mes te alcance para todo lo lindo.
 
 — J` },
     { id: "ene", title: "Año nuevo, mismos tontos", tag: "20 de enero", unlock: "2027-01-20", body:

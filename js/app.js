@@ -15,7 +15,7 @@
 
   /* ---------- estado ---------- */
   const defaults = () => ({ adopted: false, pet: 'Capi', seen: {}, letters: {}, vouchers: {}, taps: 0, eggs: {}, visits: [], mood: { v: 3, t: Date.now() }, stars: {}, lastDay: '', outbox: [],
-    carePetDay: '', careFeedDay: '', careGameDay: '', careCount: { day: '', pet: 0, feed: 0, game: 0 }, careSummarySent: '' });
+    carePetDay: '', careFeedDay: '', careGameDay: '', careCount: { day: '', pet: 0, feed: 0, game: 0 }, careSummarySent: '', decSeenYear: 0 });
   if (params.has('reset')) { try { localStorage.removeItem(KEY); } catch {} }
   let S = (() => { try { return Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { return defaults(); } })();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
@@ -30,6 +30,7 @@
   const dkey = (d = now()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const ddiff = (a, b) => { const p = k => k.split('-').map(Number); const [y1, m1, d1] = p(a), [y2, m2, d2] = p(b); return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 864e5); };
   const isBirthday = () => { const d = now(); return d.getMonth() + 1 === cfg.birthday.month && d.getDate() === cfg.birthday.day; };
+  const isWinterSeason = () => { const d = now(), m = d.getMonth() + 1, day = d.getDate(); return m === 12 || (m === 1 && day <= 6); };
   const fmtLong = k => { const [y, m, d] = k.split('-').map(Number); return `${d} de ${MONTHS[m - 1]}`; };
 
   /* ---------- utilidades UI ---------- */
@@ -129,7 +130,22 @@
       f.addEventListener('click', () => { f.remove(); caught++; if (caught === 10) foundEgg('fire', C.eggFire); else if (caught < 10) toast(`Luciérnagas: ${caught}/10`, 1200); });
       ff.appendChild(f);
     }
+    const sn = $('#snow');
+    for (let i = 0; i < 40; i++) {
+      const f = document.createElement('i'); const choc = Math.random() < .12;
+      f.className = choc ? 'choc' : ''; f.textContent = choc ? (Math.random() < .5 ? '🍫' : '☕') : '❄';
+      f.style.left = Math.random() * 100 + '%';
+      f.style.animationDuration = (9 + Math.random() * 10) + 's';
+      f.style.animationDelay = (-Math.random() * 18) + 's';
+      f.style.fontSize = choc ? '' : (.65 + Math.random() * .8) + 'rem';
+      sn.appendChild(f);
+    }
   })();
+  function applyWinter() {
+    const on = isWinterSeason();
+    document.body.classList.toggle('winter', on);
+    const hat = $('#santaHat'); if (hat) { if (on) hat.removeAttribute('hidden'); else hat.setAttribute('hidden', ''); }
+  }
 
   /* ---------- secretos ---------- */
   function foundEgg(key, msg) {
@@ -239,7 +255,7 @@
   let ambient = 0;
   function enterWorld(first) {
     $('#gate').hidden = true; $('#world').hidden = false;
-    setTheme(timeClass()); applySleep(); renderMood();
+    setTheme(timeClass()); applySleep(); renderMood(); applyWinter();
     $('#daysNum').textContent = daysTogether();
     $('#greeting').textContent = `${greetWord()}, ${cfg.herName}`;
     $('#petImg').alt = `${S.pet}, el capibara`;
@@ -248,15 +264,19 @@
     S.lastDay = today; save(); refreshDots();
     tallyCare();
     const monthiv = firstToday && isMonthiversary() && !isBirthday();
+    const thisYear = now().getFullYear();
+    const decGreeting = firstToday && now().getMonth() + 1 === 12 && S.decSeenYear !== thisYear;
+    if (decGreeting) { S.decSeenYear = thisYear; save(); }
     setTimeout(() => {
       if (first) showBubble(`Soy ${S.pet}. ${C.daily[0]}`, 10000);
       else if (asleep()) showBubble(pick(C.sleepLines));
       else if (monthiv) { showBubble(`${C.monthiversary.main} ${C.monthiversary.follow}`, 9000); boing(); floatEmoji('🎉', petBtn, 6); setTimeout(() => floatEmoji('💛', petBtn, 5), 250); setTimeout(() => floatEmoji('🎈', petBtn, 4), 500); }
+      else if (decGreeting) { showBubble(`${C.december.main} ${C.december.follow}`, 9000); boing(); floatEmoji('❄️', petBtn, 6); setTimeout(() => floatEmoji('🍫', petBtn, 4), 300); }
       else if (firstToday) showBubble(dailyMessage(), 9000);
       else if (moodNow() <= 1) showBubble('Tengo un poquito de hambre… ¿me das sandía?');
       else showBubble(pick(['Volviste. Bien.', 'Hola de nuevo. Iba a echarme una siesta.', 'Justo pensaba en ti… y en sandía.']));
     }, 900);
-    if (first || (isBirthday() && firstToday) || monthiv) setTimeout(() => confetti(160, .5, .35), 500);
+    if (first || (isBirthday() && firstToday) || monthiv || decGreeting) setTimeout(() => confetti(160, .5, .35), 500);
     clearInterval(ambient);
     ambient = setInterval(() => { if (document.hidden || !$('#sheetWrap').hidden || bubble.classList.contains('show')) return; showBubble(asleep() ? pick(C.sleepLines) : pick(C.tapLines), 4500); }, 45000);
   }
@@ -366,10 +386,15 @@
       if (!S.letters[l.id]) notify('Abrió una carta', `«${l.title}»`, ['love_letter']);
       S.letters[l.id] = 1; save(); refreshDots();
       sh.setTitle(l.tag || 'Carta');
+      const songHtml = l.song ? `<div class="song-embed">
+          <iframe src="https://www.youtube.com/embed/${l.song.youtubeId}?autoplay=1&playsinline=1" title="${esc(l.song.title)}" allow="autoplay; encrypted-media" loading="lazy"></iframe>
+          <div>🎵 Sonando<b>${esc(l.song.title)}</b>${esc(l.song.artist)}</div>
+        </div>` : '';
       sh.body.innerHTML = `<button class="btn small back" data-back type="button">← Volver al buzón</button>
-        <article class="letter"><h4>${esc(l.title)}</h4>${l.body.split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}</article>`;
+        <article class="letter${l.xmas ? ' xmas' : ''}">${songHtml}<h4>${esc(l.title)}</h4>${l.body.split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}</article>`;
       sh.body.scrollTop = 0;
       if (l.id === 'cumple') confetti(60, .5, .2);
+      if (l.xmas) confetti(90, .5, .25);
     });
   }
 
@@ -457,7 +482,7 @@
     else if (k === 'cake') { markSeen('cake'); window.openCake && window.openCake(ctx); }
   }));
   $('#actPlay').addEventListener('click', () => window.openPlay && window.openPlay(ctx));
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#world').hidden) { setTheme(timeClass()); applySleep(); renderMood(); refreshDots(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#world').hidden) { setTheme(timeClass()); applySleep(); renderMood(); refreshDots(); applyWinter(); } });
 
   /* ---------- arranque ---------- */
   document.title = 'Capyverso';
