@@ -75,8 +75,16 @@
     try {
       while (S.outbox && S.outbox.length) {
         const it = S.outbox[0];
-        const r = await fetch('https://ntfy.sh/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic: cfg.notify.topic, title: it.title, message: it.message, tags: it.tags || [] }) });
-        if (!r.ok) break; S.outbox.shift(); save();
+        let ok = false;
+        try {
+          const r = await fetch('https://ntfy.sh/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic: cfg.notify.topic, title: it.title, message: it.message, tags: it.tags || [] }) });
+          ok = r.ok;
+        } catch {}
+        if (ok) { S.outbox.shift(); save(); continue; }
+        it.tries = (it.tries || 0) + 1;
+        if (it.tries >= 3) { S.outbox.shift(); save(); continue; } // un aviso que no sale tras varios intentos no debe bloquear los siguientes
+        save();
+        break;
       }
     } catch {}
     flushing = false;
